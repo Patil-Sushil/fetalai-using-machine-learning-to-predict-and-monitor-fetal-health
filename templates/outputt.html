@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result - FetalAI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .nav-links a.active {
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .page-container {
+            padding: 40px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 80px);
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.5s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+
+        .result-container {
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .result-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: bounce 1s ease;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .result-title {
+            font-size: 1.5em;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .result-box {
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            font-size: 2em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .result-box.normal {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+        }
+
+        .result-box.suspect {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+
+        .result-box.pathological {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            color: white;
+        }
+
+        .result-box.error {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            font-size: 1.2em;
+        }
+
+        .result-description {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+
+        .btn-container {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .medical-advice {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+            text-align: left;
+            color: #856404;
+        }
+
+        .medical-advice strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .result-box {
+                font-size: 1.5em;
+            }
+
+            .result-container {
+                padding: 30px 20px;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 0.9em;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🤰 FetalAI</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li><a href="/predict" class="active">Predict</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="page-container">
+        <div class="container">
+        <div class="header">
+            <h1>🤰 FetalAI</h1>
+            <p>Prediction Result</p>
+        </div>
+
+        <div class="result-container">
+            {% if result_class == 'normal' %}
+                <div class="result-icon">✅</div>
+                <h2 class="result-title">Fetal Health Status</h2>
+                <div class="result-box normal">{{ prediction }}</div>
+                <div class="result-description">
+                    The fetal health parameters indicate a normal condition. The baby's vital signs are within healthy ranges, 
+                    showing good heart rate patterns and appropriate responses to stimuli.
+                </div>
+            {% elif result_class == 'suspect' %}
+                <div class="result-icon">⚠️</div>
+                <h2 class="result-title">Fetal Health Status</h2>
+                <div class="result-box suspect">{{ prediction }}</div>
+                <div class="result-description">
+                    The fetal health parameters show some concerning patterns that require attention. 
+                    It is recommended to consult with your healthcare provider for further evaluation and monitoring.
+                </div>
+            {% elif result_class == 'pathological' %}
+                <div class="result-icon">🚨</div>
+                <h2 class="result-title">Fetal Health Status</h2>
+                <div class="result-box pathological">{{ prediction }}</div>
+                <div class="result-description">
+                    The fetal health parameters indicate a pathological condition that requires immediate medical attention. 
+                    Please contact your healthcare provider urgently for proper assessment and intervention.
+                </div>
+            {% else %}
+                <div class="result-icon">❌</div>
+                <h2 class="result-title">Prediction Error</h2>
+                <div class="result-box error">{{ prediction }}</div>
+            {% endif %}
+
+            {% if result_class != 'error' %}
+            <div class="medical-advice">
+                <strong>⚕️ Medical Disclaimer:</strong>
+                This prediction is generated by an AI model and should not replace professional medical advice. 
+                Always consult with qualified healthcare providers for proper diagnosis and treatment.
+            </div>
+            {% endif %}
+
+            <div class="btn-container">
+                <a href="/predict" class="btn">← Make Another Prediction</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

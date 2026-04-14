@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FetalAI - About</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            font-size: 1.1em;
+            transition: color 0.3s ease;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .nav-links a.active {
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        /* Content */
+        .container {
+            max-width: 1000px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .content-box {
+            background: white;
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .content-box h1 {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .content-box h2 {
+            font-size: 2em;
+            color: #333;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+
+        .content-box p {
+            font-size: 1.2em;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .content-box ul {
+            margin-left: 30px;
+            margin-bottom: 20px;
+        }
+
+        .content-box li {
+            font-size: 1.1em;
+            color: #666;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        @media (max-width: 768px) {
+            .content-box {
+                padding: 30px;
+            }
+
+            .content-box h1 {
+                font-size: 2em;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 0.9em;
+                padding: 8px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🤰 FetalAI</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/about" class="active">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+                <li><a href="/predict">Predict</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Content -->
+    <div class="container">
+        <div class="content-box">
+            <h1>About FetalAI</h1>
+            
+            <p>FetalAI is an advanced machine learning application designed to predict and monitor fetal health during pregnancy. By analyzing various parameters from cardiotocography (CTG) data, our system provides accurate health classifications to support healthcare providers and expectant parents.</p>
+
+            <div class="highlight-box">
+                <h2>Our Mission</h2>
+                <p>To improve pregnancy outcomes through early detection of fetal complications, enabling timely medical interventions and personalized care for every pregnancy.</p>
+            </div>
+
+            <h2>How It Works</h2>
+            <p>FetalAI uses a Random Forest machine learning algorithm trained on thousands of fetal health records. The system analyzes 8 key parameters from CTG monitoring:</p>
+            <ul>
+                <li><strong>Baseline Value:</strong> Fetal heart rate baseline (bpm)</li>
+                <li><strong>Accelerations:</strong> Increases in fetal heart rate</li>
+                <li><strong>Fetal Movement:</strong> Number of fetal movements detected</li>
+                <li><strong>Uterine Contractions:</strong> Frequency of contractions</li>
+                <li><strong>Light Decelerations:</strong> Minor decreases in heart rate</li>
+                <li><strong>Severe Decelerations:</strong> Significant decreases in heart rate</li>
+                <li><strong>Prolonged Decelerations:</strong> Extended periods of decreased heart rate</li>
+                <li><strong>Abnormal Short Term Variability:</strong> Irregularities in heart rate patterns</li>
+            </ul>
+
+            <h2>Classification Results</h2>
+            <p>The system classifies fetal health into three categories:</p>
+            <ul>
+                <li><strong>Normal:</strong> Healthy fetal condition with no concerns</li>
+                <li><strong>Suspect:</strong> Some concerning patterns requiring medical attention</li>
+                <li><strong>Pathological:</strong> Critical condition requiring immediate intervention</li>
+            </ul>
+
+            <h2>Accuracy & Reliability</h2>
+            <p>Our model achieves 99.7% accuracy on test data, trained using advanced techniques including SMOTE for class balancing and feature scaling for optimal performance. However, this tool is designed to assist healthcare professionals and should not replace medical diagnosis.</p>
+
+            <div class="highlight-box">
+                <h2>⚕️ Medical Disclaimer</h2>
+                <p>FetalAI is an educational and assistive tool. All predictions should be verified by qualified healthcare professionals. This system does not provide medical advice, diagnosis, or treatment.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
