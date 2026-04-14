@@ -1,199 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FetalAI - Home</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-        }
-
-        /* Navigation Bar */
-        nav {
-            background: rgba(255, 255, 255, 0.95);
-            padding: 20px 0;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 20px;
-        }
-
-        .logo {
-            font-size: 1.8em;
-            font-weight: bold;
-            color: #667eea;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 600;
-            font-size: 1.1em;
-            transition: color 0.3s ease;
-            padding: 10px 20px;
-            border-radius: 5px;
-        }
-
-        .nav-links a:hover {
-            color: #667eea;
-            background: rgba(102, 126, 234, 0.1);
-        }
-
-        .nav-links a.active {
-            color: white;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        }
-
-        /* Hero Section */
-        .hero {
-            max-width: 1200px;
-            margin: 60px auto;
-            padding: 0 20px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: center;
-        }
-
-        .hero-content h1 {
-            font-size: 3.5em;
-            color: white;
-            margin-bottom: 20px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
-        }
-
-        .hero-content p {
-            font-size: 1.3em;
-            color: rgba(255, 255, 255, 0.95);
-            line-height: 1.8;
-            margin-bottom: 30px;
-        }
-
-        .cta-button {
-            display: inline-block;
-            padding: 18px 40px;
-            background: white;
-            color: #667eea;
-            text-decoration: none;
-            border-radius: 50px;
-            font-size: 1.2em;
-            font-weight: 600;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
-        }
-
-        .hero-image {
-            background: white;
-            border-radius: 20px;
-            padding: 30px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-        }
-
-        .hero-image img {
-            width: 100%;
-            border-radius: 10px;
-        }
-
-        /* Features Section */
-        .features {
-            max-width: 1200px;
-            margin: 80px auto;
-            padding: 0 20px;
-        }
-
-        .features h2 {
-            text-align: center;
-            font-size: 2.5em;
-            color: white;
-            margin-bottom: 50px;
-        }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 30px;
-        }
-
-        .feature-card {
-            background: white;
-            padding: 40px;
-            border-radius: 15px;
-            text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        }
-
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-        }
-
-        .feature-icon {
-            font-size: 3.5em;
-            margin-bottom: 20px;
-        }
-
-        .feature-card h3 {
-            font-size: 1.5em;
-            color: #333;
-            margin-bottom: 15px;
-        }
-
-        .feature-card p {
-            color: #666;
-            line-height: 1.6;
-        }
-
-        @media (max-width: 768px) {
-            .hero {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-content h1 {
-                font-size: 2.5em;
-            }
-
-            .nav-links {
-                gap: 15px;
-            }
-
-            .nav-links a {
-                font-size: 0.9em;
-                padding: 8px 12px;
-            }
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='theme.css') }}">
 </head>
-<body>
+
+<body class="decor-grid">
     <!-- Navigation -->
     <nav>
         <div class="nav-container">
@@ -207,43 +27,41 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Welcome to FetalAI</h1>
-            <p>Using Machine Learning to Predict and Monitor Fetal Health during pregnancy. Early detection, remote monitoring, and risk prediction for better maternal and fetal outcomes.</p>
-            <a href="/predict" class="cta-button">Start Prediction →</a>
-        </div>
-        <div class="hero-image">
-            <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?w=600&h=400&fit=crop" alt="Fetal Health">
-        </div>
-    </section>
+    <main class="page-wrap">
+        <section class="hero-grid panel">
+            <div class="hero-copy">
+                <h1 class="title-serif">Smarter Monitoring For Maternal Care</h1>
+                <p>FetalAI uses machine learning to convert key CTG indicators into clear fetal health categories,
+                    helping families and care teams move from uncertainty to informed action.</p>
+                <a href="/predict" class="btn-primary">Start Prediction</a>
+            </div>
+            <div class="hero-media" aria-label="Fetal health monitoring visual"></div>
+        </section>
 
-    <!-- Features Section -->
-    <section class="features">
-        <h2>Our Features</h2>
-        <div class="features-grid">
-            <div class="feature-card">
-                <div class="feature-icon">🏥</div>
+        <h2 class="section-title title-serif">What This Platform Gives You</h2>
+        <section class="card-grid">
+            <article class="info-card">
+                <div>🏥</div>
                 <h3>Early Intervention</h3>
-                <p>Detect early signs of fetal distress, enabling timely interventions and reducing the risk of complications during pregnancy and childbirth.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">📱</div>
+                <p>Detect abnormal patterns sooner so clinical decisions can happen when timing matters most.</p>
+            </article>
+            <article class="info-card">
+                <div>📱</div>
                 <h3>Remote Monitoring</h3>
-                <p>Track your baby's well-being from the comfort of your home, reducing the need for frequent clinic visits and enhancing convenience.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">📊</div>
-                <h3>Risk Prediction</h3>
-                <p>Predict the risk of preterm birth or other pregnancy complications based on individual health data, enabling preventive measures.</p>
-            </div>
-            <div class="feature-card">
-                <div class="feature-icon">🤖</div>
-                <h3>AI-Powered</h3>
-                <p>Advanced machine learning algorithms analyze CTG data to provide accurate health classifications with 99.7% accuracy.</p>
-            </div>
-        </div>
-    </section>
+                <p>Capture prediction-ready inputs from anywhere and keep risk visibility available outside clinics.</p>
+            </article>
+            <article class="info-card">
+                <div>📊</div>
+                <h3>Risk Forecasting</h3>
+                <p>Estimate progression from normal to suspect or pathological signals using trained model behavior.</p>
+            </article>
+            <article class="info-card">
+                <div>🤖</div>
+                <h3>ML Decision Support</h3>
+                <p>Random Forest inference with standardized inputs provides stable, repeatable outcome categories.</p>
+            </article>
+        </section>
+    </main>
 </body>
+
 </html>
